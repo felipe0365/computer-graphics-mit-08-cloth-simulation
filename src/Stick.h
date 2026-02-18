@@ -44,8 +44,15 @@ public:
   // se esticado muito além do comprimento original, rompe
   void checkBreak(float threshold = 2.0f);
 
-  bool isBroken() const { return window };
+  bool isBroken() const { return broken; }
+
+  // Retorna a posição dos pontos conectados
+  sf::Vector2f getPosition1() const { return p1->getPosition(); }
+  sf::Vector2f getPosition2() const { return p2->getPosition(); }
+
+  // Rompe o stick manualmente
+  void breakLink() { broken = true; }
 
   // desenha uma linha entre dois pontos
   void draw(sf::RenderWindow &window);
-}
+};

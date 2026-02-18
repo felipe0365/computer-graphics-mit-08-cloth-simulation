@@ -55,24 +55,24 @@ void Point::constrain(sf::FloatRect bounds) {
 
   // verifica cada borda e empurra o ponto de volta se sair
 
-  // esquerda
-  if (position.x < bounds.left) {
-    position.x = bounds.left;
-  }
-
-  // direita
-  if (position.x > bounds.width) {
-    position.x = bounds.width;
-  }
-
   // superior
-  if (position.y > bounds.top) {
-    position.y = bounds.top;
+  if (position.y < bounds.position.y) {
+    position.y = bounds.position.y;
   }
 
   // inferior
-  if (position.y > bounds.height) {
-    position.y = bounds.height;
+  if (position.y > bounds.position.y + bounds.size.y) {
+    position.y = bounds.position.y + bounds.size.y;
+  }
+
+  // esquerda
+  if (position.x < bounds.position.x) {
+    position.x = bounds.position.x;
+  }
+
+  // direita
+  if (position.x > bounds.position.x + bounds.size.x) {
+    position.x = bounds.position.x + bounds.size.x;
   }
 }
 
@@ -90,7 +90,7 @@ void Point::draw(sf::RenderWindow &window, float radius) {
 
   circle.setFillColor(pinned ? sf::Color::Red : sf::Color::White);
 
-  circle.setPosition(position.x - radius, position.y - radius);
+  circle.setPosition({position.x - radius, position.y - radius});
 
   window.draw(circle);
 }

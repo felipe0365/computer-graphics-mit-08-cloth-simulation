@@ -39,11 +39,11 @@ void Stick::satisfy() {
 
   // 6. aplicar correções as pontos
   if (!p1->isPinned()) {
-    p1->setPosition(post1 - offset);
+    p1->setPosition(pos1 - offset);
   }
 
   if (!p2->isPinned()) {
-    p2->setPosition(post2 - offset);
+    p2->setPosition(pos2 + offset);
   }
 }
 
@@ -62,8 +62,8 @@ void Stick::draw(sf::RenderWindow &window) {
   if (broken)
     return;
 
-  sf::Vertex line[] = {sf::Vertex(p1->getPosition(), sf::Color(100, 100, 150)),
-                       sf::Vertex(p2->getPosition(), sf::Color(100, 100, 150))};
+  sf::Vertex line[] = {{p1->getPosition(), sf::Color(100, 100, 150)},
+                       {p2->getPosition(), sf::Color(100, 100, 150)}};
 
-  window.draw(line, 2, sf::Lines);
+  window.draw(line, 2, sf::PrimitiveType::Lines);
 }

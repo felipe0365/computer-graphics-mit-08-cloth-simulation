@@ -140,7 +140,7 @@ void Cloth::tearAt(Point *centerPoint, float radius) {
     float dist2 = std::sqrt(diff2.x * diff2.x + diff2.y * diff2.y);
 
     if (dist1 < radius || dist2 < radius) {
-      stick->break();
+      stick->breakLink();
     }
   }
 }
