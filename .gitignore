@@ -1,0 +1,26 @@
+# Build and binaries
+build/
+bin/
+out/
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# CMake details
+CMakeCache.txt
+CMakeFiles/
+CMakeSettings.json
+cmake_install.cmake
+Makefile
+
+# Temporary/Cache files
+.cache/
+*.d
